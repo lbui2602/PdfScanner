@@ -15,25 +15,20 @@ import android.widget.Toast
 import androidx.activity.result.ActivityResultLauncher
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.content.ContextCompat
+import androidx.lifecycle.Observer
+import androidx.lifecycle.lifecycleScope
 import com.example.pdfscanner.base.BaseFragment
+import com.example.pdfscanner.base.HomeViewModel
 import com.example.pdfscanner.databinding.FragmentHomeBinding
 import com.rajat.pdfviewer.PdfViewerActivity
 import com.rajat.pdfviewer.util.saveTo
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
+import org.koin.androidx.viewmodel.ext.android.viewModel
 
 class HomeFragment : BaseFragment() {
     private lateinit var pickPdfLauncher: ActivityResultLauncher<Array<String>>
-
-    private val requestPermissionLauncher = registerForActivityResult(
-        ActivityResultContracts.RequestPermission()
-    ) { isGranted: Boolean ->
-        if (isGranted) {
-            pickPdfLauncher.launch(arrayOf("application/pdf"))
-        } else {
-            Toast.makeText(requireContext(), "Cần quyền để mở tệp PDF", Toast.LENGTH_SHORT).show()
-        }
-    }
-
-
+    private val viewModel: HomeViewModel by viewModel()
     private val binding: FragmentHomeBinding by lazy {
         FragmentHomeBinding.inflate(layoutInflater)
     }
@@ -51,13 +46,19 @@ class HomeFragment : BaseFragment() {
 //                val intent = Intent(requireContext(), PdfViewActivity::class.java)
 //                intent.putExtra("pdf_uri", uri.toString())
 //                startActivity(intent)
-                PdfViewerActivity.launchPdfFromPath(
-                    context = requireContext(),
-                    path = uri.toString(),
-                    pdfTitle = "Title",
-                    saveTo = saveTo.ASK_EVERYTIME,
-                    fromAssets = false
-                )
+                viewModel.savePdf(it, requireContext())
+                lifecycleScope.launch {
+                    delay(1000)
+                    startActivity(
+                        PdfViewerActivity.launchPdfFromPath(
+                            context = requireContext(),
+                            path = uri.toString(),
+                            pdfTitle = "Title",
+                            saveTo = saveTo.ASK_EVERYTIME,
+                            fromAssets = false
+                        )
+                    )
+                }
             }
         }
     }
@@ -70,6 +71,10 @@ class HomeFragment : BaseFragment() {
     }
 
     override fun setView() {
+        viewModel.recentFiles.observe(viewLifecycleOwner, Observer{ list ->
+            Log.d("list",list.toString())
+
+        })
 
     }
 
@@ -115,6 +120,4 @@ class HomeFragment : BaseFragment() {
             }
         }
     }
-
-
 }
