@@ -1,4 +1,4 @@
-package com.example.pdfscanner
+package com.example.pdfscanner.data.local
 
 import androidx.room.Dao
 import androidx.room.Delete

@@ -1,4 +1,4 @@
-package com.example.pdfscanner
+package com.example.pdfscanner.data.local
 
 import androidx.room.Database
 import androidx.room.RoomDatabase

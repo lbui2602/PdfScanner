@@ -1,12 +1,11 @@
-package com.example.pdfscanner
+package com.example.pdfscanner.data.repository
 
-import com.example.pdfscanner.PdfFileDao
-import com.example.pdfscanner.PdfFileEntity
+import com.example.pdfscanner.data.local.PdfFileDao
+import com.example.pdfscanner.data.local.PdfFileEntity
+import com.example.pdfscanner.domain.repository.PdfRepository
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
-import kotlinx.coroutines.flow.firstOrNull
-import kotlinx.coroutines.flow.toList
 import kotlinx.coroutines.withContext
 
 class PdfRepositoryImpl(

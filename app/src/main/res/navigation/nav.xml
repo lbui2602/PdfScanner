@@ -6,6 +6,21 @@
 
     <fragment
         android:id="@+id/homeFragment"
-        android:name="com.example.pdfscanner.HomeFragment"
-        android:label="HomeFragment" />
+        android:name="com.example.pdfscanner.view.home.HomeFragment"
+        android:label="HomeFragment" >
+        <action
+            android:id="@+id/action_homeFragment_to_imagePickerFragment"
+            app:destination="@id/imagePickerFragment" />
+        <action
+            android:id="@+id/action_homeFragment_to_pdfFragment"
+            app:destination="@id/pdfFragment" />
+    </fragment>
+    <fragment
+        android:id="@+id/imagePickerFragment"
+        android:name="com.example.pdfscanner.view.import_image.ImagePickerFragment"
+        android:label="ImagePickerFragment" />
+    <fragment
+        android:id="@+id/pdfFragment"
+        android:name="com.example.pdfscanner.view.PdfFragment"
+        android:label="PdfFragment" />
 </navigation>

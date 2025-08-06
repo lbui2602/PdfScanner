@@ -1,4 +1,4 @@
-package com.example.pdfscanner
+package com.example.pdfscanner.app
 
 import android.app.Application
 import org.koin.android.ext.koin.androidContext

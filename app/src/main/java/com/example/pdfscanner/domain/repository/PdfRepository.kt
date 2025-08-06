@@ -1,6 +1,7 @@
-package com.example.pdfscanner
+package com.example.pdfscanner.domain.repository
 
-import com.example.pdfscanner.PdfFileEntity
+import com.example.pdfscanner.data.local.PdfFileEntity
+import com.example.pdfscanner.domain.model.PdfFile
 import kotlinx.coroutines.flow.Flow
 
 interface PdfRepository {

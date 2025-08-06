@@ -1,7 +1,10 @@
-package com.example.pdfscanner
+package com.example.pdfscanner.app
 
 import androidx.room.Room
-import com.example.pdfscanner.base.HomeViewModel
+import com.example.pdfscanner.data.local.AppDatabase
+import com.example.pdfscanner.domain.repository.PdfRepository
+import com.example.pdfscanner.data.repository.PdfRepositoryImpl
+import com.example.pdfscanner.view.home.HomeViewModel
 import org.koin.dsl.module
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.CoroutineDispatcher
